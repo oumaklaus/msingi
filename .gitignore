@@ -1,0 +1,15 @@
+# Compiler build output
+/compiler
+/program
+/program.asm
+*.o
+
+# IDE and editor files
+/.idea/
+/.vscode/
+*.swp
+*.swo
+
+# Operating-system files
+.DS_Store
+Thumbs.db
