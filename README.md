@@ -18,7 +18,7 @@ extension; the compiler reads plain text and does not depend on the filename.
 - Undefined-variable checking
 - Integer input, output, addition, conditions, labels, and jumps
 - FASM x86-64 assembly output for Linux
-- Automated regression tests and GitHub Actions CI
+- Automated regression tests
 
 ## Requirements
 
@@ -120,19 +120,17 @@ if i < n then goto :loop
 ## Files
 
 - `main.c` — connects the compiler stages and runs the pipeline
-- `token.h` and `token.c` — token types and readable token names
-- `lexer.h` and `lexer.c` — converts source text into tokens
-- `ast.h` — structures representing the parsed program
-- `parser.h` and `parser.c` — converts tokens into an AST
-- `semantic.h` and `semantic.c` — discovers variables and checks their use
-- `codegen.h` and `codegen.c` — converts the AST into FASM assembly
+- `compiler.h` — shared token, AST, parser, and function declarations
+- `lexer.c` — converts source text into tokens
+- `parser.c` — converts tokens into an AST
+- `semantic.c` — discovers variables and checks their use
+- `codegen.c` — converts the AST into FASM assembly
 - `ds_impl.c` — enables the implementation contained in `ds.h`
 - `ds.h` — dynamic-array and input helper used by the tutorial
 - `linux.inc` and `utils.inc` — FASM runtime routines
 - `program.msingi` — program written in the custom language
 - `Makefile` — build commands
 - `tests/run_tests.sh` — regression tests for compiler structure and behavior
-- `.github/workflows/ci.yml` — GitHub Actions build and test workflow
 
 ## Compilation pipeline
 

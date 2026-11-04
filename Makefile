@@ -2,8 +2,8 @@ CC ?= cc
 CFLAGS ?= -std=gnu11 -O2 -Wall -Wextra
 FASM ?= fasm
 
-SOURCES = main.c ds_impl.c token.c lexer.c parser.c semantic.c codegen.c
-HEADERS = token.h lexer.h ast.h parser.h semantic.h codegen.h ds.h
+SOURCES = main.c ds_impl.c lexer.c parser.c semantic.c codegen.c
+HEADERS = compiler.h ds.h
 
 .PHONY: all run test clean
 

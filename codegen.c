@@ -1,6 +1,4 @@
-#include "codegen.h"
-
-#include "semantic.h"
+#include "compiler.h"
 
 #include <stdio.h>
 

@@ -1,8 +1,31 @@
-#ifndef AST_H
-#define AST_H
+#ifndef COMPILER_H
+#define COMPILER_H
 
 #include "ds.h"
 
+/* Tokens produced by the lexer. */
+enum token_kind {
+    IDENT,
+    LABEL,
+    INT,
+    INPUT,
+    OUTPUT,
+    GOTO,
+    IF,
+    THEN,
+    EQUAL,
+    PLUS,
+    LESS_THAN,
+    INVALID,
+    END
+};
+
+struct token {
+    enum token_kind kind;
+    char *value;
+};
+
+/* Abstract syntax tree nodes produced by the parser. */
 enum term_kind { TERM_INPUT, TERM_INT, TERM_IDENT };
 
 struct term_node {
@@ -78,5 +101,18 @@ struct instr_node {
 struct program_node {
     ds_dynamic_array instrs;
 };
+
+struct parser {
+    ds_dynamic_array tokens;
+    unsigned int index;
+};
+
+/* Compiler stage interfaces. */
+int lexer_tokenize(char *buffer, unsigned int length, ds_dynamic_array *tokens);
+void parser_init(ds_dynamic_array tokens, struct parser *parser);
+void parse_program(struct parser *parser, struct program_node *program);
+int semantic_find_variable(ds_dynamic_array *variables, const char *ident);
+void semantic_analyze(struct program_node *program, ds_dynamic_array *variables);
+void codegen_program(struct program_node *program, ds_dynamic_array *variables);
 
 #endif

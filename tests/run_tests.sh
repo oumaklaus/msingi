@@ -3,9 +3,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-required=(ds_impl.c token.h token.c lexer.h lexer.c ast.h parser.h parser.c semantic.h semantic.c codegen.h codegen.c)
+required=(ds_impl.c compiler.h lexer.c parser.c semantic.c codegen.c)
 for file in "${required[@]}"; do
     test -f "$file" || { echo "FAIL: missing $file" >&2; exit 1; }
+done
+
+obsolete=(token.h token.c lexer.h ast.h parser.h semantic.h codegen.h)
+for file in "${obsolete[@]}"; do
+    test ! -e "$file" || { echo "FAIL: unnecessary file still exists: $file" >&2; exit 1; }
 done
 
 if grep -Eq 'lexer_next_token|parse_instr|term_asm' main.c; then

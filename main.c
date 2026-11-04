@@ -1,11 +1,4 @@
-#include "ds.h"
-
-#include "ast.h"
-#include "codegen.h"
-#include "lexer.h"
-#include "parser.h"
-#include "semantic.h"
-#include "token.h"
+#include "compiler.h"
 
 int main(void) {
     char *source = NULL;

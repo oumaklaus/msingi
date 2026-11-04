@@ -1,6 +1,4 @@
-#include "lexer.h"
-
-#include "token.h"
+#include "compiler.h"
 
 #include <ctype.h>
 #include <stdio.h>
