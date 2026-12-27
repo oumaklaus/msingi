@@ -45,6 +45,8 @@ compile_fail() {
 
 compile_ok "literal output" $'output 42\n'
 compile_ok "addition" $'x = 2\ny = x + 3\noutput y\n'
+compile_ok "string output" $'output "hello"\n'
+compile_ok "string variables" $'a = "clause"\nb = "ouma"\nc = a + b\noutput c\n'
 compile_ok "nested if" $'x = 1\nif x < 2 then if x < 3 then output x\n'
 
 nested_asm=$(mktemp)
@@ -56,6 +58,7 @@ echo "PASS: nested if labels are unique"
 
 compile_fail "invalid token" $'output @\n'
 compile_fail "undefined identifier" $'output x\n'
+compile_fail "mixed string and integer" $'a = "x"\nb = 1\nc = a + b\n'
 compile_fail "missing then" $'if 1 < 2 output 1\n'
 
 if command -v fasm >/dev/null 2>&1; then

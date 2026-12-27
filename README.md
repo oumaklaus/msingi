@@ -17,6 +17,11 @@ extension; the compiler reads plain text and does not depend on the filename.
 - Abstract syntax tree representation
 - Undefined-variable checking
 - Integer input, output, addition, conditions, labels, and jumps
+- String literals, string variables, and `+` string concatenation
+
+`+` is typed: two integers add, two strings concatenate, and mixing the two in
+one `+` is an error. Strings are evaluated at compile time, so string variables
+become constant text in the generated program.
 - FASM x86-64 assembly output for Linux
 - Automated regression tests
 
@@ -64,6 +69,13 @@ fasm program.asm
 ./program
 ```
 
+You can also pass the source file directly, which compiles, assembles, and runs
+it in one step:
+
+```sh
+./compiler name.msingi
+```
+
 You can also use:
 
 ```sh
@@ -95,7 +107,7 @@ labels, and an end-to-end executable when FASM is available.
 ## Language
 
 ```text
-term        = input | identifier | integer
+term        = input | identifier | integer | "text"
 expression  = term | term + term
 relation    = term < term
 instruction = identifier = expression

@@ -15,6 +15,7 @@ static const char *show_token_kind(enum token_kind kind) {
     case EQUAL: return "equal";
     case PLUS: return "plus";
     case LESS_THAN: return "less_than";
+    case STRING: return "string";
     case INVALID: return "invalid";
     case END: return "end";
     }
@@ -44,6 +45,9 @@ static void parse_term(struct parser *parser, struct term_node *term) {
         term->value = token.value;
     } else if (token.kind == IDENT) {
         term->kind = TERM_IDENT;
+        term->value = token.value;
+    } else if (token.kind == STRING) {
+        term->kind = TERM_STRING;
         term->value = token.value;
     } else {
         DS_PANIC("Expected a term (input, int or ident) but found %s",

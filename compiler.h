@@ -16,6 +16,7 @@ enum token_kind {
     EQUAL,
     PLUS,
     LESS_THAN,
+    STRING,
     INVALID,
     END
 };
@@ -26,7 +27,7 @@ struct token {
 };
 
 /* Abstract syntax tree nodes produced by the parser. */
-enum term_kind { TERM_INPUT, TERM_INT, TERM_IDENT };
+enum term_kind { TERM_INPUT, TERM_INT, TERM_IDENT, TERM_STRING };
 
 struct term_node {
     enum term_kind kind;
@@ -100,6 +101,15 @@ struct instr_node {
 
 struct program_node {
     ds_dynamic_array instrs;
+};
+
+/* Variable table entry. Strings are evaluated at compile time. */
+enum value_type { VALUE_INT, VALUE_STRING };
+
+struct variable {
+    char *name;
+    enum value_type type;
+    char *str_value;
 };
 
 struct parser {

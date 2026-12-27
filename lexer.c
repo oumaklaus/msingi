@@ -62,6 +62,21 @@ static struct token lexer_next_token(struct lexer *lexer) {
         lexer_read_char(lexer);
         return (struct token){.kind = LESS_THAN, .value = NULL};
     }
+    if (lexer->ch == '"') {
+        lexer_read_char(lexer);
+        ds_string_slice slice = {.str = lexer->buffer + lexer->pos, .len = 0};
+        while (lexer->ch != '"' && lexer->ch != EOF) {
+            slice.len += 1;
+            lexer_read_char(lexer);
+        }
+        if (lexer->ch == EOF) {
+            return (struct token){.kind = INVALID, .value = NULL};
+        }
+        lexer_read_char(lexer);
+        char *value = NULL;
+        ds_string_slice_to_owned(&slice, &value);
+        return (struct token){.kind = STRING, .value = value};
+    }
     if (lexer->ch == ':') {
         lexer_read_char(lexer);
         ds_string_slice slice = {.str = lexer->buffer + lexer->pos, .len = 0};
